@@ -1,0 +1,145 @@
+version: "3.1"
+flows:
+
+- story: Greet and Register User
+  steps:
+  - intent: greet
+  - action: utter_consent
+  - intent: consent_approval
+  - action: action_recognize_user
+  - intent: introduce_name
+    entities:
+      - name: "George"
+  - action: action_save_user_to_db
+  - action: utter_user_welcome
+
+
+
+
+
+
+  - name: buy_smartbox
+    steps:
+      - intent: buy_5g_smartbox
+      - action: utter_buy_5g_smartbox
+
+  - name: buy_airtel_business
+    steps:
+      - intent: buy_airtel_business
+      - action: utter_buy_airtel_business
+
+  - name: remind_ticket
+    steps:
+      - intent: remind_me_my_ticket
+      - action: action_retrive_ticket_id
+
+  - name: ask_about_chatbot_abilities
+    steps:
+      - intent: what_can_you_do
+      - action: utter_bot_abilities
+
+  - name: check_balance
+    steps:
+      - intent: check_balance
+      - action: utter_balance
+
+  - name: buy_airtime
+    steps:
+      - intent: buy_airtime
+      - action: utter_buy_airtime
+
+  - name: buy_bundle
+    steps:
+      - intent: buy_bundle
+      - action: utter_buy_bundle
+
+  - name: withdraw_money
+    steps:
+      - intent: withdraw_money
+      - action: utter_withdraw_money
+
+  - name: send_money
+    steps:
+      - intent: send_money
+      - action: utter_send_money
+
+  - name: send_to_mpesa
+    steps:
+      - intent: send_to_mpesa
+      - action: utter_send_to_mpesa
+
+  - name: suggest_try_ticket_retrieval
+    steps:
+      - intent: thank_you
+      - action: utter_reminder_to_retrieve_ticket
+
+  - name: Find Airtel Shop
+    steps:
+      - intent: find_airtel_shop
+      - action: utter_find_airtel_shop
+      - intent: locationData
+            - entity: latitude
+            - entity: longitude
+      - action: action_find_airtel_shop  
+
+  - name: Find Airtel Shop City
+    steps:
+      - intent: find_airtel_shop
+      - action: utter_find_airtel_shop
+      - intent: city_name
+            - entity: city_name
+      - action: action_find_airtel_shop 
+
+  - name: network_issues
+    description: "User is having network issues and the Chatbot is trying to collect the information" 
+    nlu_trigger: network_issues
+      steps:
+        - action: utter_network_form_start
+        - link: "collect_network_issue_info"
+
+  - name: collect_network_issue_info
+    description: "Collecting network issue information"
+    steps:
+      - collect: type_issue
+      - collect: locationData
+      - collect: phone_model
+      - collect: connection_type
+      - collect: no_service_or_slow_service
+      ask_before_filling: true
+      - action: utter_sla_confirmation
+
+  - name: onboard_airtel_business
+    description: "Onboarding customer to Airtel Business by collecting their information"
+    nlu_trigger: affirm_sign_up
+    steps: 
+     - action: "utter_onboarding_start"
+     - link: "collect_onboarding_info"
+
+  - name: collect_onboarding_info
+    description: "Collecting customer information for Airtel Business onboarding"
+    steps:
+      - collect: provide_email
+      - collect: company_name
+      - collect: required_package
+      - collect: name
+      ask_before_filling: true
+      - action: utter_sla_confirmation 
+
+            
+
+    - name: router_issue_form
+    description: "User is having router issues and the Chatbot is trying to collect the information for diagnosis"
+    nlu_trigger: router_complaint
+    steps: 
+     - action: "utter_router_form_start"
+     - link: "collect_router_issue_info"
+
+  - name: collect_router_issue_info
+    description: "Collecting router issue information"
+    steps:
+      - collect: provide_router_type
+      - collect: router_id
+      - collect: DATE
+      - collect: locationData
+      ask_before_filling: true
+      - action: utter_sla_confirmation           

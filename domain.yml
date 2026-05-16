@@ -1,0 +1,510 @@
+version: '3.1'
+intents:
+- greet
+- sign_up_request
+- affirm_sign_up
+- router_complaint
+- introduce_name
+- buy_5g_smartbox
+- select_menu_option
+- deny
+- DATE
+- access_self_service_portal
+- affirm
+- bot_challenge
+- broad_band_menu
+- buy_airtime
+- buy_bundles
+- change_pin
+- check_transactions_history
+- company_name
+- confirm_data_deletion
+- consent_approval
+- consent_rejection
+- forgot_pin
+- give_thanks
+- go_back
+- goodbye
+- locationData
+- network_issues
+- phone_number
+- city_name
+- provide_email
+- provide_router_type
+- remind_me_my_ticket
+- report_fraud
+- request_data_deletion
+- request_past_conversations
+- required_package
+- router_id
+- see_ab_faq
+- see_hbb_faq
+- send_money
+- shop_locator
+- today_recommendations
+- withdraw_money
+entities:
+- name
+- provide_email
+- company_name
+- required_package
+- phone_number
+- select_menu_option
+- ticket_id
+- router_type
+- provide_location
+- provide_landmark
+- DATE
+- router_id
+- broad_band_menu
+- latitude
+- longitude
+- city_name
+- locationData
+slots:
+  city_name:
+    type: text
+    mappings:
+    - type: from_entity
+      entity: city_name
+  latitude:
+    type: float
+    mappings:
+    - type: from_entity
+      entity: latitude
+  longitude:
+    type: float
+    mappings:
+    - type: from_entity
+      entity: longitude
+  ticket_id:
+    type: text
+    influence_conversation: false
+    mappings:
+    - type: custom
+      action: action_generate_ticket_number
+  phone_number:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: phone_number
+  company_name:
+    type: text
+    influence_conversation: false
+    mappings:
+    - type: from_entity
+      entity: company_name
+  required_package:
+    type: text
+    influence_conversation: false
+    mappings:
+    - type: from_entity
+      entity: required_package
+  provide_email:
+    type: text
+    influence_conversation: false
+    mappings:
+    - type: from_entity
+      entity: provide_email
+  router_type:
+    type: text
+    influence_conversation: false
+    mappings:
+    - type: from_entity
+      entity: router_type
+  provide_location:
+    type: text
+    influence_conversation: false
+    mappings:
+    - type: from_entity
+      entity: provide_location
+  DATE:
+    type: text
+    influence_conversation: false
+    mappings:
+    - type: from_entity
+      entity: DATE
+  provide_landmark:
+    type: text
+    influence_conversation: false
+    mappings:
+    - type: from_entity
+      entity: provide_landmark
+  router_id:
+    type: text
+    influence_conversation: false
+    mappings:
+    - type: from_entity
+      entity: router_id
+  broad_band_menu:
+    type: text
+    influence_conversation: false
+    mappings:
+    - type: from_entity
+      entity: broad_band_menu
+actions:
+- action_save_user_to_db
+- utter_consent
+- utter_user_welcome
+- utter_greet
+- utter_send_money_lite
+- utter_buy_5g_smartbox
+- utter_you_can_send_money_using_methods
+- action_handle_ab_faq_selection
+- action_capture_airtel_business_details
+- action_generate_ticket_number
+- action_retrive_ticket_id
+- action_handle_withdraw_money_method_selection
+- action_store_ticket_number
+- action_handle_send_money_method_selection
+- action_handle_check_transaction_history_method_selection
+- action_handle_HBB_faq_selection
+- action_handle_buy_airtime_method_selection
+- action_handle_buy_bundles_method_selection
+- action_handle_home_broad_band_method_selection
+- action_find_airtel_shop
+- action_delete_user_data_confirmed
+- action_provide_user_history
+- action_recognize_user
+- utter_consent_rejection
+- utter_ask_provide_email
+- utter_ask_company_name
+- utter_ask_required_package
+- utter_become_a_partner
+- utter_ask_name
+- utter_ask_phone_number
+- utter_form_ab_confirmation
+- utter_send_money_ussd
+- utter_withdraw_money_lite
+- utter_withdraw_money_ussd
+- utter_change_pin
+- utter_buy_airtime_airtel_ussd
+- utter_view_balances
+- utter_forgot_pin
+- utter_you_can_withdraw_money_using_methods
+- utter_check_transaction_history_methods
+- utter_suggestions
+- utter_consent_approval
+- utter_consent_rejected
+- utter_form_submit
+forms:
+  airtel_business_form:
+    required_slots:
+    - name
+    - provide_email
+    - phone_number
+    - company_name
+    - required_package
+  moblile_network_form:
+    required_slots:
+    - provide_location
+    - phone_number
+  router_network_form:
+    required_slots:
+    - router_type
+    - phone_number
+    - provide_location
+    - router_id
+    - DATE
+    - provide_landmark
+responses:
+  utter_goodbye:
+  - text: Bye
+  utter_iamabot:
+  - text: I am a bot, powered by Rasa.
+  utter_broad_band_guide:
+  - text: |
+      Alright, here are the options:
+      1. Buy a 5G SmartBox
+      2. SmartBox FAQs
+      3. Self-Service Portal
+  utter_buy_5g_smartbox:
+  - text: |-
+      Follow this link to get started -> https://www.airtelkenya.com/device-lead.
+       We also have a Self-Service Portal -> https://www.airtelkenya.com/broadband/#/user/register
+  utter_hbb_self_service:
+  - text: Click on this link to access Self-Service Portal -> https://www.airtelkenya.com/broadband/#/user/register
+  utter_Airtel_HBB_FAQs_menu:
+  - text: |-
+      Here are the Home Broadband FAQs:
+      1. How do I enroll for Home Unlimited Data Plans?
+      2. How much does a 5G Smartbox Router cost?
+      3. What are the Home Unlimited Data Plans available?
+      4. How do I purchase or renew the data plans?
+      5. Is there a Fair Usage Policy(FUP) limit applicable on the Unlimited plans?
+      6. Can I buy another Unlimited Data Plan?
+      7. What is the validity of the data plans?
+      8. What is the validity of the data plans?
+      9. How will I know I am due to renew my plan?
+      10. Will the 5G Smartbox Router work if I am not in a 5G coverage area?
+      11. How many connections can the 5G Smartbox Router support?
+      12. Can I buy Airtel's Home Unlimited plans for my phone?
+      13. How many hours can the device last in case of a power outage?
+      14. How do I contact you for support?
+      b. Go Back  
+  utter_hbb_faq_1_ans:
+  - text: |-
+      • You can visit any Airtel shop to get a 5G Smartbox Router. Visit https://bit.ly/AirtelShops or Dial *100# to find a shop near you.
+      • Alternatively, order online by filling in the form in the following link: https://bit.ly/3MrgC1o
+  utter_hbb_faq_2_ans:
+  - text: The device is free. However, to use the device, you will need to pay. Starting from KSh. 3,500 for the 10MBps plan
+  utter_hbb_faq_3_ans:
+  - text: " Plan Name\tPrice\tValidity Unlimited 10Mbps\tKSh 3,500\t30 days Unlimited 20Mbps\tKSh 5,000\t30 days Unlimited 30Mbps\tKSh 6,500\t30 days"
+  utter_hbb_faq_4_ans:
+  - text: |-
+      • Dial *400# and select your preferred 5G Unlimited Plans.
+      • Go to My Airtel App and select Airtel 4G/5G WiFi or select Buy Bundles.
+      • Click on this link -> https://www.airtelkenya.com/broadband/#/ Login and buy bundles.
+      If not registered, click the “REGISTER” tab.
+  utter_hbb_faq_5_ans:
+  - text: |-
+      Yes, as below.
+       Plan Name	Price	FUP Unlimited Home 10Mbps	KSh 3,500	1 TB Unlimited Home 20Mbps	KSh 5,000	1.5 TB Unlimited Home 30Mbps	KSh 6,500	3 TB
+       Fair Usage Policy (FUP) means that the plans have a data usage limit of 1TB, 1.5TB & 3TB respectively.
+      When exhausted, you will continue to access the internet at slower speeds of 2 Mbps until you renew your plan.
+  utter_hbb_faq_6_ans:
+  - text: No, you can only buy one Unlimited Data Plan within the same validity period.
+  utter_hbb_faq_7_ans:
+  - text: Yes. You can upgrade or downgrade your Unlimited Data Plan once your existing plan expires.
+  utter_hbb_faq_8_ans:
+  - text: All plans will have a 30-day validity, after which you will be required to renew your plan.
+  utter_hbb_faq_9_ans:
+  - text: You will receive an SMS notification on your alternate mobile number upon expiry of your existing plan.
+  utter_hbb_faq_10_ans:
+  - text: Yes, the router will work in both 4G and 5G covered areas.
+  utter_hbb_faq_11_ans:
+  - text: The device can accommodate up to 16 connections /devices.
+  utter_hbb_faq_12_ans:
+  - text: No. The plans are only available on the 5G Smartbox Router.
+  utter_hbb_faq_13_ans:
+  - text: The device can last up to 5 hours.
+  utter_hbb_faq_14_ans:
+  - text: |-
+      • Call 400 from your Airtel line or 0733 100 400 from any other network.
+      • Visit any of our Airtel Shops countrywide. Dial *100# to find a shop near you.
+      • Email us on: Homebroadband@ke.airtel.com
+  utter_airtel_business_requirments:
+  - text: |-
+      In order to sign up for Airtel Business Connect kindly comply with the following
+      - A duly filled Service Order Form provided by a sales agent
+      - Certificate of Incorporation or Business Permit for the business
+      - KRA PIN Certificate
+      - Details of the Contact Person
+      - A refundable deposit payment equivalent to one month’s payment
+  utter_shop_locator:
+  - text: Please share your current location so I can find the nearest Airtel shop.
+  utter_Airtel_Business_FAQs_menu:
+  - text: |-
+      Here are the Airtel Business FAQs:
+      1. Where can I use this service?
+      2. What equipment will I need for this service?
+      3. How long does delivery of the service take?
+      4. Do I get charged for installation?
+      5. How does billing work?
+      6. What do I do when I need support for my Connectivity service?
+      7. Can I have more than one subscription?
+      b. Go Back
+  utter_Airtel_business_faq_1_ans:
+  - text: |-
+      • Airtel Business Connect is offered country-wide deployed either on Airtel Business Fiber or using a wireless microwave Radio.
+      • As a customer, you will produce GPS co-ordinates for survey which will guide mode of deployment.
+  utter_Airtel_business_faq_2_ans:
+  - text: |-
+      • All equipment will be provided by Airtel business i.e. a router with Wireless capabilities and Ethernet ports for expanding local Area Network.
+      • The equipment is to be used exclusively for provision of this service and will remain the property of Airtel to be re-possessed when a customer chooses to terminate from the service.
+  utter_Airtel_business_faq_3_ans:
+  - text: • Service installation will start immediately after payment with the intention to complete installation within 2 to 5 days.
+  utter_Airtel_business_faq_4_ans:
+  - text: |2-
+        • You will not be expected to pay any additional fees for installation.
+      • However, installation will not cover any internal Local Area Network(LAN) office cabling at the customer premise.
+  utter_Airtel_business_faq_5_ans:
+  - text: |-
+      • Monthly bills shall be sent to you via email on the first day of the month.
+      • Initial month is pro-rated for the number of days used from the date of installation.
+  - text: |-
+      • Monthly bills shall be sent to you via email on the first day of the month.
+      • Initial month is pro-rated for the number of days used from the date of installation.
+  utter_Airtel_business_faq_6_ans:
+  - text: |-
+      • What do I do when I need support for my Connectivity service?
+      • Get in touch with you Relationship Executive or Account Manager.
+      • Or reach us on postpaidservice@ke.airtel.com
+  utter_Airtel_business_faq_7_ans:
+  - text: |-
+      • Can I have more than one subscription?
+      •  Yes, you can have more than one service at a time in multiple locations with a minimum contract duration of 12 months.
+  utter_ask_name:
+  - text: Whats your name?
+  utter_ask_company_name:
+  - text: What is the name of your business?
+  utter_ask_required_package:
+  - text: Which package are you interested in(Note the packages are valid for 30 days)?
+  utter_ask_provide_email:
+  - text: Kindly provide your email address
+  utter_ask_phone_number:
+  - text: Kindly provide your phone number
+  utter_form_ab_confirmation:
+  - text: |-
+      Thank you for the information. Kindly confirm the details below:
+
+      Name: {name}
+      Email: {provide_email}
+      Phone Number: {phone_number}
+      Company Name: {company_name}
+      Required Package: {required_package}
+
+      One of our representatives will get back to you within 48 hours.
+
+      Thanks for choosing Airtel
+  utter_send_money_lite:
+  - text: To send money using Airtel Lite click [here](https://lite.airtelkenya.com/money)
+  utter_send_money_ussd:
+  - text: Simply dial *344# and select Option 4 - Send Money
+  utter_withdraw_money_lite:
+  - text: To withdraw cash click here -> https://lite.airtelkenya.com/am/withdraw-cash
+  utter_withdraw_money_ussd:
+  - text: Simply dial *344# and select Option 5 - Withdraw Money
+  utter_you_can_send_money_using_methods:
+  - text: |-
+      You can Send Money using these options:
+      1.Send Using Airtel App.
+      2.Send Using Airtel USSD
+  utter_you_can_withdraw_money_using_methods:
+  - text: |-
+      You can Withdraw Money using these options:
+      1.Withdraw Using Airtel App.
+      2.Withdraw Using Airtel USSD
+  utter_check_transaction_history_methods:
+  - text: |-
+      To view your Airtel Money Statement select an option:
+      1.Airtel Money Statement Using Airtel Lite
+      Airtel Money Statement Using USSD
+  utter_check_transactions_history_lite:
+  - text: To check your Airtel Money Transaction History click here -> https://lite.airtelkenya.com/am/transaction-history
+  utter_check_transactions_history_ussd:
+  - text: |-
+      To check your Airtel Money Transaction History follow these steps:
+      Simply dial *334# and select option 7 - My account/PIN
+      Select option 7 Next
+      Select Option 1 - Airtel Money Statement
+  utter_change_pin:
+  - text: Hey {name}, to change your PIN number start here -> https://lite.airtelkenya.com/change-pin
+  utter_buy_airtime_airtel_ussd:
+  - text: Simply dial *334#, select Buy Airtime and select buy for self or other number
+  utter_view_balances:
+  - text: To check your Data Balances click here -> https://lite.airtelkenya.com/balance
+  utter_forgot_pin:
+  - text: Oops, no problem {name} click here to get started -> https://lite.airtelkenya.com/am/forgot-pin
+  utter_getting_ticket:
+  - text: Getting your ticket.......
+  utter_cont_message:
+  - text: No worries. Kindly let me know if you need anything else.
+  utter_become_a_partner:
+  - text: Do you want to get onboarded to Airtel Business?
+  utter_want_to_buy_hbb:
+  - text: Do you want to Buy a 5G SmartBox?
+  utter_report_fraud:
+  - text: |-
+      I'm sorry {name}, please dial *100# and select “Kaa Chonjo! Report Fraud
+      Anti-fraud Tips🚨. Airtel will only call you from the number 0733-100-000 for promotions. Beware of FAKE promotional calls from other numbers claiming to be from Airtel.
+  - text: |-
+      I'm sorry{name}, please dial *100# and select “Kaa Chonjo! Report Fraud
+      Anti-fraud Tips🚨. Airtel Kenya’s official Digital accounts and contacts are as follows:
+      a. Twitter – https://twitter.com/AIRTEL_KE
+      b. Facebook – www.facebook.com/AIRTELKE
+      c. Email – customerservice@ke.airtel.com
+      d. Call Center – 100 from an Airtel line or 0733100100 from another network.
+  - text: |-
+      I'm sorry{name}, please dial *100# and select “Kaa Chonjo! Report Fraud
+      Anti-fraud Tips🚨. Airtel will only call you from the number 0733-100-000 for promotions. Beware of FAKE promotional calls from other numbers claiming to be from Airtel.
+  utter_change_pin_method:
+  - text: |-
+      You can Change your PIN Number using the following methods
+      1. Airtel Lite
+      2. Airtel USSD
+      Kindly select the method you want to use
+  utter_buy_airtime:
+  - text: |-
+      You can Buy Airtime using the following methods
+      1. Airtel Lite
+      2. Airtel USSD
+      Kindly select the method you want to use
+  utter_buy_bundles:
+  - text: |-
+      You can Buy Bundles using the following methods
+      1. Airtel Lite
+      2. Airtel USSD
+      Kindly select the method you want to use
+  utter_buy_airtime_lite:
+  - text: To buy airtime using Airtel Lite using this link -> https://lite.airtelkenya.com/airtime
+  utter_buy_airtime_ussd:
+  - text: |-
+      To buy airtime using USSD follow these steps:
+      1. Dial *334#
+      2. Select Option 2 - Buy Airtime
+  utter_buy_bundles_ussd:
+  - text: To buy Bundles Dial *544#
+  utter_buy_bundles_lite:
+  - text: To buy bundles using Airtel Lite using this link -> https://lite.airtelkenya.com/bundles
+  utter_consent:
+  - text: Before we proceed, I need your consent to collect and process your personal data. Do you agree?
+  utter_consent_approval:
+  - text: Thank you for your consent. Lulu will now be able to assist you with your queries.
+  utter_consent_rejected:
+  - text: I understand. If you change your mind, just let me know.
+  utter_form_submit:
+  - text: Thank you {name} for filling out the details. Your isssue is being resolved. Kindly wait for your ticket.
+  utter_ask_router_type:
+  - text: |
+      Please specify whether you're using a:
+      - Home Broadband
+      - Enterprise Broadband
+      - MiFi Pocket Router?
+  utter_ask_DATE:
+  - text: How long have you had the smartbox for?
+  - text: How long have you used the router for?
+  utter_ask_router_id:
+  - text: What is your SmartBox Account Number(i.e. 783-098-011 or A00001234)?
+  - text: Kindly share your Router account number (i.e. 783-098-011 for HBB and A000004321)
+  utter_ask_provide_location:
+  - text: Next {name} ,kindly share your location
+  utter_ask_provide_landmark:
+  - text: Lastly {name}, is there any landmark near you, such as a School, Shopping Mall or Church?
+  utter_consent_rejection:
+  - text: I understand. If you change your mind, just let me know.
+  utter_processing_location:
+  - text: Got your location 📍! Finding the nearest Airtel shop for you...
+  utter_ask_data_deletion_confirmation:
+  - text: |
+      ⚠️ Are you sure you want to delete all your data? This action is irreversible.
+        Please confirm by saying "confirm" or "yes delete it."
+  utter_data_deletion_cancelled:
+  - text: |
+      Alright, I've cancelled the data deletion request. Let me know if you change your mind.
+  utter_data_history_intro:
+  - text: |
+      Here's a summary of your recent messages. For your records, a file has also been saved securely.
+  utter_ask_phone_model:
+  - text: "What's your phone model?"    
+  utter_ask_connection_type:
+  - text: "Is your phone showing a 4G or 5G connection?" 
+  utter_ask_no_service_or_slow_service:
+  - text: "Do you have any serivce"   
+  utter_ask_type_issue:
+  - text: "Whats wrong? Are the calls dropping or the connection is weak" 
+  utter_ask_locationData:
+  - text: "Please share your location by dropping a pin"
+  utter_onboarding_sla_confirmation:
+  - text: "one of our representatives will get in touch with you within 48 hours"
+  utter_network_form_start:
+  - text: "Sorry for this experince {name}. Lets gather some info about your experinence, so we can fix it."
+  utter_onboarding_start:
+  - text: "It would be my pleasure to onboard you {name}. I need some details from you. Wont take long"
+  utter_router_form_start:
+  - text: "My apologies, I need you to answer some question real quick so we can fix your router"
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
